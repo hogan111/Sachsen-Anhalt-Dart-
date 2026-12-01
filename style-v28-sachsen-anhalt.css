@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Sachsen-Anhalt Startseiten-Kacheln & Special-Hervorhebung (ohne Wappenbild)
+   ========================================================================== */
+
+[data-page="home"] .mode-btn,
+[data-page="home"] [data-mode] {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+/* X01 bewusst schlicht und ruhig halten */
+[data-page="home"] [data-mode="x01"] {
+  border-color: rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+/* Dezente Wappen-/Landes-Akzente bei ausgewählten Modi */
+[data-page="home"] [data-mode="cricket"] {
+  border-left: 4px solid #2e8b57;
+}
+
+[data-page="home"] [data-mode="around"] {
+  border-left: 4px solid #d4a017;
+}
+
+/* Dart & Durst als besonderes Special-Spiel hervorheben */
+[data-page="home"] [data-mode="durst"] {
+  position: relative;
+  border: 1.5px solid rgba(224, 179, 65, 0.85);
+  border-left: 5px solid #c93b3b;
+  background-image: linear-gradient(
+    135deg,
+    rgba(201, 59, 59, 0.16) 0%,
+    rgba(224, 179, 65, 0.12) 55%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(224, 179, 65, 0.15);
+}
+
+[data-page="home"] [data-mode="durst"]::after {
+  content: "SPECIAL";
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #f4d06f;
+  border: 1px solid rgba(244, 208, 111, 0.45);
+  border-radius: 999px;
+  padding: 2px 8px;
+  margin-left: auto;
+}
