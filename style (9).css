@@ -1,0 +1,725 @@
+/* ==========================================================================
+   Sachsen-Anhalt Dart - Komplettes Dark-Design & Vorlagen-Layout v11
+   ========================================================================== */
+
+:root {
+  --bg-main: #090b0f;
+  --bg-card: #12151c;
+  --bg-card-hover: #191e28;
+  --text-main: #f4f6f9;
+  --text-muted: #9aa3b2;
+  --gold: #e0b341;
+  --gold-soft: rgba(224, 179, 65, 0.24);
+  --green: #2e8b57;
+  --red: #c93b3b;
+  --border: rgba(255, 255, 255, 0.09);
+  --divider: rgba(255, 255, 255, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+}
+
+/* Seiten-Steuerung: nur aktive Seite anzeigen */
+.page {
+  display: none;
+  padding: 12px 16px 36px 16px;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.page.active {
+  display: block;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Header mit drei stilisierten CSS-Dartpfeilen (Grün, Rot, Gelb) */
+.app-header {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: max(22px, env(safe-area-inset-top)) 16px 10px 16px;
+}
+
+.sa-dart-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.sa-arrows-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 4px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.sa-arrows-row::before,
+.sa-arrows-row::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+.sa-dart-arrows {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dart-arrow {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  transform: rotate(-32deg);
+}
+
+/* Schaft */
+.dart-arrow::before {
+  content: "";
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--arrow-color);
+}
+
+/* Pfeilspitze */
+.dart-arrow::after {
+  content: "";
+  width: 0;
+  height: 0;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--arrow-color);
+  margin-left: -1px;
+}
+
+/* Flights / Flügel hinten */
+.dart-arrow-flights {
+  width: 6px;
+  height: 12px;
+  border-left: 2px solid var(--arrow-color);
+  border-top: 2px solid var(--arrow-color);
+  border-bottom: 2px solid var(--arrow-color);
+  border-radius: 2px 0 0 2px;
+  margin-right: 1px;
+}
+
+.dart-arrow--green {
+  --arrow-color: var(--green);
+}
+
+.dart-arrow--red {
+  --arrow-color: var(--red);
+}
+
+.dart-arrow--gold {
+  --arrow-color: var(--gold);
+}
+
+.brand {
+  text-align: center;
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  color: var(--text-main);
+}
+
+.brand-text p {
+  margin: 4px 0 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+/* Überschriften & Buttons */
+h2,
+h3 {
+  margin-top: 0;
+  color: var(--text-main);
+}
+
+.eyebrow {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+button {
+  font-family: inherit;
+  color: var(--text-main);
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  cursor: pointer;
+  max-width: 100%;
+}
+
+button:hover {
+  background-color: var(--bg-card-hover);
+}
+
+/* Startseiten-Kacheln im Vorlagen-Stil */
+[data-page="home"] .mode-btn,
+[data-page="home"] [data-mode] {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  background-color: var(--bg-card);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--gold);
+  padding: 14px 16px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background-color 0.14s ease;
+}
+
+[data-page="home"] .mode-btn:hover,
+[data-page="home"] [data-mode]:hover {
+  background-color: var(--bg-card-hover);
+  border-color: rgba(224, 179, 65, 0.35);
+}
+
+/* Titel & Untertitel sauber anordnen ohne Zerreißen */
+[data-page="home"] .mode-btn > *:first-child,
+[data-page="home"] [data-mode] > *:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  padding-left: 12px;
+  border-left: 1px solid var(--divider);
+}
+
+/* Wenn Titel und Untertitel als separate Geschwister-Elemente im Button liegen */
+[data-page="home"] .mode-btn > *:not(:first-child):not(:last-child),
+[data-page="home"] [data-mode] > *:not(:first-child):not(:last-child) {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.82rem;
+  line-height: 1.25;
+  color: var(--text-muted);
+  text-align: right;
+}
+
+/* Rechter Pfeil wie in der Vorlage */
+[data-page="home"] .mode-btn::after,
+[data-page="home"] [data-mode]::after {
+  content: "›";
+  font-size: 1.45rem;
+  line-height: 1;
+  color: var(--text-muted);
+  flex: 0 0 auto;
+  margin-left: 2px;
+}
+
+/* Farbbalken links je Modus */
+[data-page="home"] [data-mode="x01"] {
+  border-left-color: var(--gold);
+}
+
+[data-page="home"] [data-mode="cricket"] {
+  border-left-color: var(--green);
+}
+
+[data-page="home"] [data-mode="durst"] {
+  border-left-color: var(--red);
+  background-image: linear-gradient(
+    90deg,
+    rgba(201, 59, 59, 0.12) 0%,
+    rgba(18, 21, 28, 0.96) 28%
+  );
+}
+
+[data-page="home"] [data-mode="around"],
+[data-page="home"] [data-mode="highscore"],
+[data-page="home"] [data-mode="training"] {
+  border-left-color: var(--gold);
+}
+
+/* Bereichs-Buttons */
+.quick-links,
+.area-actions,
+.footer-actions,
+.nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Ruhige, passende Fußzeile */
+.app-footer {
+  max-width: 680px;
+  margin: 24px auto 0 auto;
+  padding: 16px 16px max(28px, env(safe-area-inset-bottom)) 16px;
+  border-top: 1px solid var(--divider);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.app-footer span:first-child {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Dartscheibe & Spielansicht */
+.dartboard-wheel-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.board-btn {
+  padding: 12px 6px;
+  font-weight: 700;
+}
+
+.board-btn.action-field {
+  border-color: var(--gold);
+  color: #f4d06f;
+}
+
+.score-row,
+.history-item,
+.profile-row,
+.player-chip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+
+.muted {
+  color: var(--text-muted);
+}
+
+/* Toast-Meldung */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background-color: #1c2331;
+  color: var(--text-main);
+  border: 1px solid rgba(224, 179, 65, 0.5);
+  border-radius: 12px;
+  padding: 10px 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 9999;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Glücksrad, Aufklapp-Regeln & Feinschliff v40 */
+.rules-collapse {
+  padding: 0;
+  overflow: hidden;
+}
+
+.rules-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rules-summary::-webkit-details-marker {
+  display: none;
+}
+
+.rules-summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  line-height: 1;
+  color: var(--gold);
+  flex: 0 0 auto;
+}
+
+details[open] > .rules-summary::after {
+  content: "−";
+}
+
+.rules-body {
+  padding: 0 16px 14px 16px;
+  border-top: 1px solid var(--divider);
+  padding-top: 12px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.rules-body p:last-child {
+  margin-bottom: 0;
+}
+
+.wheel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.wheel-visual-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0 10px 0;
+  margin-bottom: 4px;
+}
+
+.wheel-pointer {
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #f4d06f;
+  margin-bottom: 2px;
+  z-index: 3;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.durst-wheel-stage {
+  position: relative;
+  width: 232px;
+  height: 232px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.durst-wheel {
+  position: relative;
+  width: 228px;
+  height: 228px;
+  border-radius: 50%;
+  transition: transform 1.9s cubic-bezier(0.14, 0.88, 0.22, 1);
+  will-change: transform;
+}
+
+.durst-wheel-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  border-radius: 50%;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+.durst-wheel .wheel-label {
+  position: absolute;
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.wheel-label-top {
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.wheel-label-left {
+  top: 136px;
+  left: 22px;
+  max-width: 74px;
+}
+
+.wheel-label-right {
+  top: 134px;
+  right: 18px;
+  max-width: 78px;
+}
+
+.wheel-status-box {
+  position: relative;
+  z-index: 1;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+}
+
+.wheel-status {
+  margin: 0 0 6px 0;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.wheel-meaning {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: var(--text-muted);
+}
+
+.joker-choice-box {
+  position: relative;
+  z-index: 1;
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: rgba(224, 179, 65, 0.1);
+  border: 1px solid rgba(224, 179, 65, 0.45);
+}
+
+.joker-choice-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.joker-choice-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.joker-option-btn.active {
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: #090b0f;
+  font-weight: 700;
+}
+
+.panel,
+.current-player-card,
+.dartboard-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.rules-collapse.panel {
+  padding: 0;
+}
+
+.current-player-card {
+  margin-top: 10px;
+}
+
+.game-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.add-player-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.add-player-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+}
+
+#x01-options label,
+#general-options label {
+  display: block;
+  margin-top: 10px;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+}
+
+#x01-options select,
+#general-options select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  font-size: 0.95rem;
+}
+
+.match-format-box {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+
+.checkbox-row {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  color: var(--text-main) !important;
+  font-size: 0.92rem !important;
+}
+
+.checkbox-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold);
+  flex: 0 0 auto;
+}
+
+.legs-sets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.legs-sets-badge {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--gold-soft);
+  color: #f4d06f;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+#start-game.primary-button {
+  width: 100%;
+  background-color: var(--gold);
+  border-color: var(--gold);
+  color: #090b0f;
+  font-weight: 700;
+  padding: 13px 16px;
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
+#start-game.primary-button:hover {
+  filter: brightness(1.06);
+}
+
+#dart-slots {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.dart-slot {
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 8px 10px;
+  font-size: 0.88rem;
+  text-align: center;
+}
+
+.visit-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background-color: var(--bg-main);
+  border: 1px solid var(--border);
+}
+
+.dart-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#undo-dart {
+  background-color: #2563eb;
+  border-color: #3b82f6;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+#undo-dart:hover {
+  background-color: #1d4ed8;
+}
+
+#miss-dart {
+  background-color: #dc2626;
+  border-color: #ef4444;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+#miss-dart:hover {
+  background-color: #b91c1c;
+}
