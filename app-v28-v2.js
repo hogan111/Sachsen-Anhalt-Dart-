@@ -1,0 +1,1515 @@
+"use strict";
+
+(() => {
+  const STORAGE_KEY = "sachsen_anhalt_dart_state_v1";
+
+  const CHECKOUTS = {
+    170: "T20 · T20 · Bull",
+    167: "T20 · T19 · Bull",
+    164: "T20 · T18 · Bull",
+    161: "T20 · T17 · Bull",
+    160: "T20 · T20 · D20",
+    158: "T20 · T20 · D19",
+    157: "T20 · T19 · D20",
+    156: "T20 · T20 · D18",
+    155: "T20 · T19 · D19",
+    154: "T20 · T18 · D20",
+    153: "T20 · T19 · D18",
+    152: "T20 · T20 · D16",
+    151: "T20 · T17 · D20",
+    150: "T20 · T18 · D18",
+    149: "T20 · T19 · D16",
+    148: "T20 · T20 · D14",
+    147: "T20 · T17 · D18",
+    146: "T20 · T18 · D16",
+    145: "T20 · T15 · D20",
+    144: "T20 · T20 · D12",
+    143: "T20 · T17 · D16",
+    142: "T20 · T14 · D20",
+    141: "T20 · T19 · D12",
+    140: "T20 · T20 · D10",
+    139: "T19 · T14 · D20",
+    138: "T20 · T18 · D12",
+    137: "T20 · T19 · D10",
+    136: "T20 · T20 · D8",
+    135: "T20 · T17 · D12",
+    133: "T20 · T19 · D8",
+    132: "Bull · Bull · D16",
+    131: "T20 · T13 · D16",
+    130: "T20 · T20 · D5",
+    129: "T19 · T16 · D12",
+    128: "T18 · T14 · D16",
+    127: "T20 · T17 · D8",
+    126: "T19 · 19 · D25 / T19 · T19 · D6",
+    125: "Bull · T15 · D15 / 25 · T20 · D20",
+    123: "T19 · T16 · D9",
+    121: "T20 · 11 · D25 / T17 · T10 · D20",
+    120: "T20 · 20 · D20",
+    119: "T19 · T12 · D13",
+    118: "T20 · 18 · D20",
+    117: "T20 · 17 · D20",
+    116: "T20 · 16 · D20",
+    115: "T20 · 15 · D20",
+    114: "T20 · 14 · D20",
+    113: "T20 · 13 · D20",
+    112: "T20 · 12 · D20",
+    111: "T20 · 19 · D16",
+    110: "T20 · 18 · D16",
+    109: "T20 · 9 · D20",
+    108: "T20 · 16 · D16",
+    107: "T19 · 18 · D16",
+    106: "T20 · 14 · D16",
+    105: "T20 · 13 · D16",
+    104: "T18 · 18 · D16",
+    103: "T20 · 3 · D20",
+    102: "T20 · 10 · D16",
+    101: "T20 · 9 · D16",
+    100: "T20 · D20",
+    99: "T19 · 10 · D16",
+    98: "T20 · D19",
+    97: "T19 · D20",
+    96: "T20 · D18",
+    95: "T19 · D19",
+    94: "T18 · D20",
+    93: "T19 · D18",
+    92: "T20 · D16",
+    91: "T17 · D20",
+    90: "T18 · D18",
+    89: "T19 · D16",
+    88: "T20 · D14",
+    87: "T17 · D18",
+    86: "T18 · D16",
+    85: "T15 · D20",
+    84: "T20 · D12",
+    83: "T17 · D16",
+    82: "Bull · D16",
+    81: "T19 · D12",
+    80: "T20 · D10",
+    79: "T13 · D20",
+    78: "T18 · D12",
+    77: "T19 · D10",
+    76: "T20 · D8",
+    75: "T17 · D12",
+    74: "T14 · D16",
+    73: "T19 · D8",
+    72: "T16 · D12",
+    71: "T13 · D16",
+    70: "T18 · D8",
+    69: "T19 · D6",
+    68: "T20 · D4",
+    67: "T17 · D8",
+    66: "T10 · D18",
+    65: "25 · D20",
+    64: "T16 · D8",
+    63: "T13 · D12",
+    62: "T10 · D16",
+    61: "25 · D18",
+    60: "20 · D20",
+    59: "19 · D20",
+    58: "18 · D20",
+    57: "17 · D20",
+    56: "16 · D20",
+    55: "15 · D20",
+    54: "14 · D20",
+    53: "13 · D20",
+    52: "12 · D20",
+    51: "11 · D20",
+    50: "Bull",
+    49: "17 · D16",
+    48: "16 · D16",
+    47: "15 · D16",
+    46: "14 · D16",
+    45: "13 · D16",
+    44: "12 · D16",
+    43: "11 · D16",
+    42: "10 · D16",
+    41: "9 · D16",
+    40: "D20",
+    39: "7 · D16",
+    38: "D19",
+    37: "5 · D16",
+    36: "D18",
+    35: "3 · D16",
+    34: "D17",
+    33: "1 · D16",
+    32: "D16",
+    31: "15 · D8",
+    30: "D15",
+    29: "13 · D8",
+    28: "D14",
+    27: "11 · D8",
+    26: "D13",
+    25: "9 · D8",
+    24: "D12",
+    23: "7 · D8",
+    22: "D11",
+    21: "5 · D8",
+    20: "D10",
+    19: "3 · D8",
+    18: "D9",
+    17: "1 · D8",
+    16: "D8",
+    15: "7 · D4",
+    14: "D7",
+    13: "5 · D4",
+    12: "D6",
+    11: "3 · D4",
+    10: "D5",
+    9: "1 · D4",
+    8: "D4",
+    7: "3 · D2",
+    6: "D3",
+    5: "1 · D2",
+    4: "D2",
+    3: "1 · D1",
+    2: "D1"
+  };
+
+  const BOGEY_NUMBERS = new Set([169, 168, 166, 165, 163, 162, 159]);
+
+  function getCheckoutTip(score, outMode = "double") {
+    if (score === 0) return "Leg beendet!";
+    if (score < 2) return "Kein Finish möglich (Rest unter 2).";
+    if (outMode === "single" && score <= 60) {
+      return `Direkt auf ${score} (Single möglich)`;
+    }
+    if (CHECKOUTS[score]) {
+      return `${CHECKOUTS[score]} (Finish)`;
+    }
+    if (BOGEY_NUMBERS.has(score)) {
+      return `Bogey-Zahl (${score}) – z. B. T20 · 20 auf Rest ${score - 80} stellen`;
+    }
+    if (score <= 220) {
+      const target170 = score - 170;
+      const target160 = score - 160;
+      const target120 = score - 120;
+      if (target170 > 0 && target170 <= 60) {
+        return `Setup auf 170: ${target170} werfen (danach T20 · T20 · Bull)`;
+      }
+      if (target160 > 0 && target160 <= 60) {
+        return `Setup auf 160: ${target160} werfen (danach T20 · T20 · D20)`;
+      }
+      if (target120 > 0 && target120 <= 60) {
+        return `Setup auf 120: ${target120} werfen (danach T20 · 20 · D20)`;
+      }
+      return `Setup-Aufnahme: auf 170 / 120 / 40 (D20) herunterspielen`;
+    }
+    if (score <= 301) {
+      return `Scoring-Phase (${score}): 3x T20 (180) -> Rest ${Math.max(2, score - 180)} oder auf 170 herunterspielen`;
+    }
+    return `Scoring-Phase (${score}): Konzentriert auf T20/20 punkten und unter 200 kommen`;
+  }
+
+  const CRICKET_TARGETS = [20, 19, 18, 17, 16, 15, 25];
+
+  const CLOCK_12_3_6_9 = {
+    20: "12h",
+    6: "3h",
+    3: "6h",
+    11: "9h"
+  };
+
+  const DURST_ACTION_NUMBERS = new Set([1, 13, 17, 7, 11]);
+  const DARTBOARD_CLOCKWISE = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+
+  const ACTION_MEANINGS = {
+    "Schwache Hand": "Schwache Hand: In der nächsten Runde mit der schwachen Hand werfen.",
+    "Ein Schritt Abstand": "Ein Schritt Abstand: In der nächsten Runde einen Schritt Abstand halten.",
+    "Abstand": "Abstand: Der nächste Spieler muss einen Schritt Abstand halten.",
+    "Schnapsrunde für alle": "Schnapsrunde für alle: Alle Spieler machen eine Schnapsrunde."
+  };
+
+  const state = {
+    page: "home",
+    mode: "x01",
+    players: ["Spieler 1", "Spieler 2"],
+    profiles: ["Spieler 1", "Spieler 2"],
+    tournaments: [],
+    history: [],
+    settings: {
+      voicePlayer: true,
+      voiceScore: true,
+      voiceResults: true,
+      voiceSpeed: 1,
+      confirmEnd: true,
+      keepScreenOn: false
+    },
+    selectedMult: 1,
+    boardView: "svg",
+    turnTimer: null,
+    game: null,
+    deferredPrompt: null
+  };
+
+  function clearTurnTimer() {
+    if (state.turnTimer) {
+      clearTimeout(state.turnTimer);
+      state.turnTimer = null;
+    }
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.profiles) && parsed.profiles.length) state.profiles = parsed.profiles;
+      if (Array.isArray(parsed.players) && parsed.players.length) state.players = parsed.players;
+      if (Array.isArray(parsed.tournaments)) state.tournaments = parsed.tournaments;
+      if (Array.isArray(parsed.history)) state.history = parsed.history;
+      if (parsed.settings && typeof parsed.settings === "object") {
+        state.settings = { ...state.settings, ...parsed.settings };
+      }
+    } catch (_) {}
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        profiles: state.profiles,
+        players: state.players,
+        tournaments: state.tournaments,
+        history: state.history,
+        settings: state.settings
+      }));
+    } catch (_) {}
+  }
+
+  function showToast(msg) {
+    const el = document.getElementById("toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(() => el.classList.remove("show"), 3500);
+  }
+
+  function pickGermanVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices() || [];
+    return voices.find((v) => v.lang && v.lang.toLowerCase().startsWith("de")) || null;
+  }
+
+  function speak(text, category = "score", opts = {}) {
+    if (!("speechSynthesis" in window) || !text) return;
+    if (category === "player" && !state.settings.voicePlayer) return;
+    if (category === "score" && !state.settings.voiceScore) return;
+    if (category === "results" && !state.settings.voiceResults) return;
+    try {
+      if (!opts.append) {
+        window.speechSynthesis.cancel();
+      }
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "de-DE";
+      const voice = pickGermanVoice();
+      if (voice) utter.voice = voice;
+      utter.rate = Number(state.settings.voiceSpeed) || 1;
+      utter.pitch = 1;
+      window.speechSynthesis.speak(utter);
+    } catch (_) {}
+  }
+
+  function updateVoiceSpeedButtonLabel() {
+    const btn = document.getElementById("voice-speed-toggle-btn");
+    if (!btn) return;
+    const speed = Number(state.settings.voiceSpeed) || 1;
+    btn.textContent = speed > 1 ? `Stimme: Schneller (${speed.toFixed(1)}x)` : "Stimme: Normal";
+  }
+
+  function formatHitLabel(hit) {
+    if (!hit) return "Daneben";
+    if (hit.type === "miss") return "Daneben";
+    if (hit.type === "bull") return "Bull";
+    if (hit.type === "outer-bull") return hit.isDurstJoker ? "Grünes Bull (Joker)" : "25";
+    if (hit.type === "action") return `${hit.actionField} (+1)`;
+    if (hit.mult === 3) return `Triple ${hit.base}`;
+    if (hit.mult === 2) return `Doppel ${hit.base}`;
+    return `${hit.base}`;
+  }
+
+  function formatSpokenHit(hit) {
+    if (!hit) return "Daneben";
+    if (hit.type === "miss") return "Daneben";
+    if (hit.type === "bull") return "Bullseye";
+    if (hit.type === "outer-bull") return hit.isDurstJoker ? "Grünes Bull, Joker" : "25";
+    if (hit.type === "action") return `${hit.actionField}, plus ein Punkt`;
+    if (hit.mult === 3) return `Triple ${hit.base}`;
+    if (hit.mult === 2) return `Double ${hit.base}`;
+    return `${hit.base}`;
+  }
+
+  function setMultiplier(mult) {
+    state.selectedMult = mult;
+    document.querySelectorAll(".mult-btn").forEach((btn) => {
+      btn.classList.toggle("active", Number(btn.dataset.mult) === mult);
+    });
+  }
+
+  function showPage(pageId) {
+    clearTurnTimer();
+    state.page = pageId;
+    document.querySelectorAll(".page").forEach((p) => {
+      p.classList.toggle("active", p.dataset.page === pageId);
+    });
+    if (pageId === "players") renderProfiles();
+    if (pageId === "stats") renderStats();
+    if (pageId === "tournament") renderTournaments();
+    if (pageId === "settings") syncSettingsUI();
+  }
+
+  function openSetup(mode) {
+    state.mode = mode;
+    const titles = {
+      x01: "X01 einrichten",
+      cricket: "Cricket einrichten",
+      highscore: "Highscore einrichten",
+      around: "Around the Clock einrichten",
+      training: "Training einrichten",
+      durst: "Dart & Durst einrichten"
+    };
+    document.getElementById("setup-title").textContent = titles[mode] || "Neues Dartspiel";
+    document.getElementById("x01-options").hidden = mode !== "x01";
+    document.getElementById("general-options").hidden = mode === "x01";
+    document.getElementById("durst-options").hidden = mode !== "durst";
+    document.getElementById("setup-player-hint").textContent = mode === "durst" ? "(2–12 Spieler)" : "(mind. 1 Spieler)";
+    renderSetupPlayers();
+    showPage("setup");
+  }
+
+  function renderSetupPlayers() {
+    const wrap = document.getElementById("setup-player-list");
+    wrap.innerHTML = "";
+    state.players.forEach((name, idx) => {
+      const row = document.createElement("div");
+      row.className = "player-chip";
+      const span = document.createElement("span");
+      span.textContent = name;
+      const del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "Entfernen";
+      del.onclick = () => {
+        if (state.players.length <= 1) {
+          showToast("Mindestens ein Spieler ist nötig.");
+          return;
+        }
+        state.players.splice(idx, 1);
+        saveState();
+        renderSetupPlayers();
+      };
+      row.appendChild(span);
+      row.appendChild(del);
+      wrap.appendChild(row);
+    });
+  }
+
+  function addSetupPlayer() {
+    const input = document.getElementById("quick-player-name");
+    const name = (input.value || "").trim();
+    if (!name) return;
+    if (state.mode === "durst" && state.players.length >= 12) {
+      showToast("Bei Dart & Durst sind maximal 12 Spieler möglich.");
+      return;
+    }
+    state.players.push(name);
+    if (!state.profiles.includes(name)) state.profiles.push(name);
+    input.value = "";
+    saveState();
+    renderSetupPlayers();
+  }
+
+  function startGame() {
+    clearTurnTimer();
+    setMultiplier(1);
+    const mode = state.mode;
+    if (mode === "durst" && (state.players.length < 2 || state.players.length > 12)) {
+      showToast("Bitte 2 bis 12 Spieler für Dart & Durst wählen.");
+      return;
+    }
+
+    const x01Start = Number(document.getElementById("x01-start").value) || 501;
+    const x01In = document.getElementById("x01-in").value || "single";
+    const x01Out = document.getElementById("x01-out").value || "double";
+    const roundLimit = Number(document.getElementById("round-limit").value) || 10;
+
+    const playersState = state.players.map((name) => ({
+      name,
+      score: mode === "x01" ? x01Start : 0,
+      started: mode !== "x01" || x01In === "single",
+      pendingPenalty: null,
+      activePenalty: null,
+      cricketMarks: { 15: 0, 16: 0, 17: 0, 18: 0, 19: 0, 20: 0, 25: 0 },
+      aroundTarget: 1
+    }));
+
+    state.game = {
+      mode,
+      x01Start,
+      x01In,
+      x01Out,
+      roundLimit: mode === "x01" ? null : roundLimit,
+      round: 1,
+      playerIndex: 0,
+      players: playersState,
+      darts: [],
+      turnStartScore: playersState[0].score,
+      turnStartStarted: playersState[0].started,
+      wheelUnlocked: false,
+      wheelSpun: false,
+      jokerActive: false,
+      jokerChosenAction: null,
+      history: [],
+      message: ""
+    };
+
+    const modeLabel = mode === "x01"
+      ? `${x01Start} · ${x01Out.toUpperCase()} Out`
+      : mode === "durst"
+      ? `Dart & Durst · ${roundLimit} Runden`
+      : mode === "around"
+      ? `Around the Clock · ${roundLimit} Runden`
+      : mode === "cricket"
+      ? `Cricket · ${roundLimit} Runden`
+      : `${mode.toUpperCase()} · ${roundLimit} Runden`;
+
+    document.getElementById("game-mode-label").textContent = modeLabel;
+    document.getElementById("durst-wheel-panel").hidden = mode !== "durst";
+    document.getElementById("joker-choice-box").hidden = true;
+    document.getElementById("cricket-panel").hidden = mode !== "cricket";
+    document.getElementById("around-panel").hidden = mode !== "around";
+    document.getElementById("checkout-panel").hidden = mode !== "x01";
+
+    state.boardView = "svg";
+    updateVoiceSpeedButtonLabel();
+    renderDartboard();
+    renderGame();
+    showPage("game");
+    speak(`${playersState[0].name} ist dran.`, "player");
+  }
+
+  function renderSvgDartboard(isDurst) {
+    const container = document.getElementById("svg-dartboard");
+    if (!container) return;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "-230 -230 460 460");
+
+    const outerRing = document.createElementNS(svgNS, "circle");
+    outerRing.setAttribute("cx", "0");
+    outerRing.setAttribute("cy", "0");
+    outerRing.setAttribute("r", "222");
+    outerRing.setAttribute("fill", "#0b0e13");
+    outerRing.setAttribute("stroke", "#e0b341");
+    outerRing.setAttribute("stroke-width", "3");
+    svg.appendChild(outerRing);
+
+    const R_OUTER_DOUBLE = 180;
+    const R_INNER_DOUBLE = 162;
+    const R_OUTER_TRIPLE = 112;
+    const R_INNER_TRIPLE = 95;
+    const R_OUTER_BULL = 24;
+    const R_INNER_BULL = 11;
+    const R_NUMBERS = 201;
+
+    function sectorPath(rIn, rOut, a1Deg, a2Deg) {
+      const a1 = (a1Deg * Math.PI) / 180;
+      const a2 = (a2Deg * Math.PI) / 180;
+      const x1 = rOut * Math.cos(a1);
+      const y1 = rOut * Math.sin(a1);
+      const x2 = rOut * Math.cos(a2);
+      const y2 = rOut * Math.sin(a2);
+      const x3 = rIn * Math.cos(a2);
+      const y3 = rIn * Math.sin(a2);
+      const x4 = rIn * Math.cos(a1);
+      const y4 = rIn * Math.sin(a1);
+      return `M ${x1.toFixed(2)} ${y1.toFixed(2)} A ${rOut} ${rOut} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)} L ${x3.toFixed(2)} ${y3.toFixed(2)} A ${rIn} ${rIn} 0 0 0 ${x4.toFixed(2)} ${y4.toFixed(2)} Z`;
+    }
+
+    DARTBOARD_CLOCKWISE.forEach((num, idx) => {
+      const centerDeg = -90 + idx * 18;
+      const a1 = centerDeg - 9;
+      const a2 = centerDeg + 9;
+      const isEven = idx % 2 === 0;
+      const isAction = isDurst && DURST_ACTION_NUMBERS.has(num);
+
+      const singleFill = isAction
+        ? "#e0b341"
+        : isEven
+        ? "#161b22"
+        : "#f4efe2";
+      const ringFill = isAction
+        ? "#d99b26"
+        : isEven
+        ? "#d64545"
+        : "#2fa866";
+
+      const zones = [
+        { rIn: R_INNER_DOUBLE, rOut: R_OUTER_DOUBLE, mult: 2, fill: ringFill },
+        { rIn: R_OUTER_TRIPLE, rOut: R_INNER_DOUBLE, mult: 1, fill: singleFill },
+        { rIn: R_INNER_TRIPLE, rOut: R_OUTER_TRIPLE, mult: 3, fill: ringFill },
+        { rIn: R_OUTER_BULL, rOut: R_INNER_TRIPLE, mult: 1, fill: singleFill }
+      ];
+
+      zones.forEach((z) => {
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", sectorPath(z.rIn, z.rOut, a1, a2));
+        path.setAttribute("fill", z.fill);
+        path.setAttribute("stroke", "#6e7685");
+        path.setAttribute("stroke-width", "1");
+        path.setAttribute("class", "board-seg");
+        path.addEventListener("click", () => {
+          registerHit({
+            type: isAction ? "action" : "number",
+            base: num,
+            mult: z.mult,
+            points: isAction ? 1 : num * z.mult,
+            isDurstAction: isAction,
+            actionField: isAction ? `Aktionsfeld ${num}` : null
+          });
+        });
+        svg.appendChild(path);
+      });
+
+      const rad = (centerDeg * Math.PI) / 180;
+      const tx = R_NUMBERS * Math.cos(rad);
+      const ty = R_NUMBERS * Math.sin(rad);
+      const label = document.createElementNS(svgNS, "text");
+      label.setAttribute("x", tx.toFixed(1));
+      label.setAttribute("y", ty.toFixed(1));
+      label.setAttribute("text-anchor", "middle");
+      label.setAttribute("dominant-baseline", "central");
+      label.setAttribute("fill", isAction ? "#e0b341" : "#f3f5f8");
+      label.setAttribute("font-size", "16");
+      label.setAttribute("font-weight", "800");
+      label.setAttribute("pointer-events", "none");
+      label.textContent = String(num);
+      svg.appendChild(label);
+    });
+
+    const outerBull = document.createElementNS(svgNS, "circle");
+    outerBull.setAttribute("cx", "0");
+    outerBull.setAttribute("cy", "0");
+    outerBull.setAttribute("r", String(R_OUTER_BULL));
+    outerBull.setAttribute("fill", "#2fa866");
+    outerBull.setAttribute("stroke", "#d0d7de");
+    outerBull.setAttribute("stroke-width", "1.4");
+    outerBull.setAttribute("class", "board-seg");
+    outerBull.addEventListener("click", () => {
+      registerHit({
+        type: "outer-bull",
+        base: 25,
+        mult: 1,
+        points: 25,
+        isDurstJoker: isDurst
+      });
+    });
+    svg.appendChild(outerBull);
+
+    const innerBull = document.createElementNS(svgNS, "circle");
+    innerBull.setAttribute("cx", "0");
+    innerBull.setAttribute("cy", "0");
+    innerBull.setAttribute("r", String(R_INNER_BULL));
+    innerBull.setAttribute("fill", "#d64545");
+    innerBull.setAttribute("stroke", "#d0d7de");
+    innerBull.setAttribute("stroke-width", "1.4");
+    innerBull.setAttribute("class", "board-seg");
+    innerBull.addEventListener("click", () => {
+      registerHit({
+        type: "bull",
+        base: 50,
+        mult: 1,
+        points: 50
+      });
+    });
+    svg.appendChild(innerBull);
+
+    container.innerHTML = "";
+    container.appendChild(svg);
+  }
+
+  function updateBoardView() {
+    const svgWrap = document.getElementById("svg-dartboard-wrap");
+    const gridWrap = document.getElementById("grid-dartboard-wrap");
+    const svgBtn = document.getElementById("view-svg-board-btn");
+    const gridBtn = document.getElementById("view-grid-board-btn");
+    const isSvg = state.boardView === "svg";
+    if (svgWrap) svgWrap.hidden = !isSvg;
+    if (gridWrap) gridWrap.hidden = isSvg;
+    if (svgBtn) svgBtn.classList.toggle("active", isSvg);
+    if (gridBtn) gridBtn.classList.toggle("active", !isSvg);
+  }
+
+  function renderDartboard() {
+    const board = document.getElementById("dartboard");
+    const legend = document.getElementById("dartboard-legend");
+    board.innerHTML = "";
+    board.className = "dartboard-wheel-grid";
+
+    const isDurst = Boolean(state.game && state.game.mode === "durst");
+    legend.textContent = isDurst
+      ? "Goldene Felder = Aktionsfelder (+1 & Glücksrad): 1, 13, 17, 7, 11 · Grünes Bull (25) = Joker"
+      : "Tippe direkt auf Single, Doppel, Triple oder Bull auf der Scheibe";
+
+    renderSvgDartboard(isDurst);
+    updateBoardView();
+
+    DARTBOARD_CLOCKWISE.forEach((n, idx) => {
+      const btn = document.createElement("button");
+      const isAction = isDurst && DURST_ACTION_NUMBERS.has(n);
+      const clockTag = isDurst ? (CLOCK_12_3_6_9[n] || "") : "";
+      btn.type = "button";
+      btn.className = `board-btn${idx === 0 ? " top-field" : ""}${isAction ? " action-field" : ""}`;
+      btn.textContent = clockTag ? `${n} (${clockTag})` : String(n);
+      btn.onclick = () => {
+        const mult = state.selectedMult || 1;
+        registerHit({
+          type: isAction ? "action" : "number",
+          base: n,
+          mult,
+          points: isAction ? 1 : n * mult,
+          isDurstAction: isAction,
+          actionField: isAction ? `Aktionsfeld ${n}` : null
+        });
+      };
+      board.appendChild(btn);
+    });
+
+    const b25 = document.createElement("button");
+    b25.type = "button";
+    b25.className = `board-btn bull${isDurst ? " action-field" : ""}`;
+    b25.textContent = isDurst ? "25 (Grünes Bull · Joker)" : "25";
+    b25.onclick = () => registerHit({
+      type: "outer-bull",
+      base: 25,
+      mult: 1,
+      points: 25,
+      isDurstJoker: isDurst
+    });
+    board.appendChild(b25);
+
+    const b50 = document.createElement("button");
+    b50.type = "button";
+    b50.className = "board-btn bull";
+    b50.textContent = "BULL";
+    b50.onclick = () => registerHit({ type: "bull", base: 50, mult: 1, points: 50 });
+    board.appendChild(b50);
+  }
+
+  function isCricketClosedForAll(game, target) {
+    return game.players.every((pl) => (pl.cricketMarks[target] || 0) >= 3);
+  }
+
+  function hasClosedAllCricket(player) {
+    return CRICKET_TARGETS.every((t) => (player.cricketMarks[t] || 0) >= 3);
+  }
+
+  function scheduleAutoNextTurn(delayMs = 800, announceNextPlayer = true) {
+    clearTurnTimer();
+    state.turnTimer = setTimeout(() => {
+      state.turnTimer = null;
+      if (state.game && state.game.darts.length >= 3) {
+        nextTurn(false, { announceNextPlayer });
+      }
+    }, delayMs);
+  }
+
+  function registerHit(hit) {
+    const g = state.game;
+    if (!g || g.darts.length >= 3) return;
+
+    const p = g.players[g.playerIndex];
+    hit._prevScore = p.score;
+    hit._prevAround = p.aroundTarget;
+    hit._prevCricketMarks = { ...p.cricketMarks };
+    hit.effectivePoints = 0;
+
+    let msg = "";
+    let speechText = formatSpokenHit(hit);
+    let endLeg = false;
+    let finishWinner = "";
+    let finishSummary = "";
+
+    if (g.mode === "x01") {
+      if (g.darts.length === 0) {
+        g.turnStartScore = p.score;
+        g.turnStartStarted = p.started;
+      }
+      hit._prevStarted = p.started;
+
+      if (!p.started) {
+        const validIn =
+          g.x01In === "single" ||
+          (g.x01In === "double" && (hit.mult === 2 || hit.type === "bull")) ||
+          (g.x01In === "master" && (hit.mult >= 2 || hit.type === "bull"));
+        if (!validIn) {
+          msg = `${g.x01In.toUpperCase()} In erforderlich – noch kein Start.`;
+          hit.effectivePoints = 0;
+        } else {
+          p.started = true;
+          hit.effectivePoints = hit.points;
+        }
+      } else {
+        hit.effectivePoints = hit.points;
+      }
+
+      if (p.started) {
+        const nextScore = p.score - hit.effectivePoints;
+        const validOut =
+          g.x01Out === "single" ||
+          (g.x01Out === "double" && (hit.mult === 2 || hit.type === "bull")) ||
+          (g.x01Out === "master" && (hit.mult >= 2 || hit.type === "bull"));
+
+        if (
+          nextScore < 0 ||
+          (nextScore === 0 && !validOut) ||
+          ((g.x01Out === "double" || g.x01Out === "master") && nextScore === 1)
+        ) {
+          p.score = g.turnStartScore;
+          p.started = g.turnStartStarted;
+          g.darts.forEach((d) => {
+            d.effectivePoints = 0;
+          });
+          hit.effectivePoints = 0;
+          g.darts.push(hit);
+          g.message = `Überworfen! Rest bleibt bei ${p.score}.`;
+          speak(`${speechText}. Überworfen.`, "score");
+          renderGame();
+          clearTurnTimer();
+          state.turnTimer = setTimeout(() => {
+            state.turnTimer = null;
+            nextTurn(true, { announceNextPlayer: true });
+          }, 800);
+          return;
+        }
+
+        p.score = nextScore;
+        if (p.score === 0 && validOut) {
+          endLeg = true;
+          finishWinner = p.name;
+          finishSummary = `${p.name} gewinnt das Leg.`;
+        }
+      }
+    } else if (g.mode === "cricket") {
+      const target = hit.type === "bull" || hit.type === "outer-bull" ? 25 : hit.base;
+      if (hit.type !== "miss" && CRICKET_TARGETS.includes(target)) {
+        const addMarks = hit.type === "bull" ? 2 : hit.type === "outer-bull" ? 1 : hit.mult;
+        const prevMarks = p.cricketMarks[target] || 0;
+        const newMarks = Math.min(3, prevMarks + addMarks);
+        const overflowMarks = Math.max(0, prevMarks + addMarks - 3);
+        p.cricketMarks[target] = newMarks;
+
+        let scoredPts = 0;
+        if (newMarks >= 3 && overflowMarks > 0 && !isCricketClosedForAll(g, target)) {
+          const unitVal = target === 25 ? 25 : target;
+          scoredPts = overflowMarks * unitVal;
+          p.score += scoredPts;
+        }
+        hit.effectivePoints = scoredPts;
+        const labelTarget = target === 25 ? "Bull" : String(target);
+        msg = scoredPts > 0
+          ? `${p.name}: ${formatHitLabel(hit)} (+${scoredPts} Punkte auf ${labelTarget})`
+          : `${p.name}: ${formatHitLabel(hit)} (${newMarks}/3 auf ${labelTarget})`;
+
+        const maxOpponentScore = Math.max(
+          0,
+          ...g.players.filter((_, idx) => idx !== g.playerIndex).map((op) => op.score)
+        );
+        if (hasClosedAllCricket(p) && p.score >= maxOpponentScore) {
+          endLeg = true;
+          finishWinner = p.name;
+          finishSummary = `${p.name} gewinnt Cricket.`;
+        }
+      } else {
+        msg = `${p.name}: ${formatHitLabel(hit)} (kein Cricket-Feld)`;
+      }
+    } else if (g.mode === "around") {
+      const targetNum = p.aroundTarget;
+      const isBullTarget = targetNum === 21;
+      const hitMatches = isBullTarget
+        ? (hit.type === "bull" || hit.type === "outer-bull")
+        : (hit.type === "number" && hit.base === targetNum);
+
+      if (hitMatches) {
+        if (isBullTarget) {
+          p.score = 21;
+          hit.effectivePoints = 1;
+          msg = `${p.name} trifft Bull und beendet Around the Clock!`;
+          endLeg = true;
+          finishWinner = p.name;
+          finishSummary = `${p.name} gewinnt Around the Clock.`;
+        } else {
+          p.aroundTarget = targetNum + 1;
+          p.score = p.aroundTarget;
+          hit.effectivePoints = 1;
+          const nextLabel = p.aroundTarget === 21 ? "Bull" : String(p.aroundTarget);
+          msg = `${p.name} trifft ${targetNum}! Nächstes Ziel: ${nextLabel}.`;
+        }
+      } else {
+        const currentLabel = isBullTarget ? "Bull" : String(targetNum);
+        msg = `${p.name}: ${formatHitLabel(hit)} – Ziel bleibt ${currentLabel}.`;
+      }
+    } else if (g.mode === "durst") {
+      hit.effectivePoints = hit.points;
+      p.score += hit.effectivePoints;
+      if (hit.isDurstJoker) {
+        g.jokerActive = true;
+        g.jokerChosenAction = null;
+        const nextIdx = (g.playerIndex + 1) % g.players.length;
+        const nextName = g.players[nextIdx].name;
+        const jokerBox = document.getElementById("joker-choice-box");
+        const statusEl = document.getElementById("wheel-status-text");
+        const meaningEl = document.getElementById("wheel-meaning-text");
+        if (jokerBox) jokerBox.hidden = false;
+        document.querySelectorAll(".joker-option-btn").forEach((b) => b.classList.remove("active"));
+        if (statusEl) {
+          statusEl.textContent = `Joker (Grünes Bull)! Wähle für ${nextName} (Schwache Hand / Abstand) oder Schnapsrunde für alle.`;
+        }
+        if (meaningEl) {
+          meaningEl.textContent = `Schwache Hand oder Abstand gilt für ${nextName}, Schnapsrunde für alle gilt für alle Spieler.`;
+        }
+        msg = `Grünes Bull (Joker)! Wähle Schwache Hand, Abstand oder Schnapsrunde für alle.`;
+        speechText = `Grünes Bull, Joker! Wähle eine Aktion.`;
+        showToast("Joker! Schwache Hand, Abstand oder Schnapsrunde für alle wählen.");
+      } else if (hit.isDurstAction) {
+        g.wheelUnlocked = true;
+        g.wheelSpun = false;
+        const wheelOutcome = spinDurstWheel({ automatic: true });
+        msg = `${hit.actionField} getroffen (+1 Punkt) · Glücksrad: ${wheelOutcome || ""}.`;
+        speechText = `${hit.actionField}, plus ein Punkt. Glücksrad: ${wheelOutcome || ""}.`;
+      }
+    } else {
+      hit.effectivePoints = hit.points;
+      p.score += hit.effectivePoints;
+    }
+
+    g.darts.push(hit);
+    const completedThree = g.darts.length >= 3;
+    const visitSum = g.darts.reduce((acc, d) => acc + (d.effectivePoints || 0), 0);
+
+    g.message = msg || `${p.name}: ${formatHitLabel(hit)}`;
+    speak(speechText, "score");
+
+    if (endLeg) {
+      g.message = `${g.message} · Aufnahme: ${visitSum}`;
+      renderGame();
+      finishMatch(finishWinner, finishSummary);
+      return;
+    }
+
+    if (completedThree) {
+      const nextIdx = (g.playerIndex + 1) % g.players.length;
+      const nextName = g.players[nextIdx].name;
+      g.message = `${g.message} · Aufnahme: ${visitSum}`;
+      renderGame();
+      scheduleAutoNextTurn(800, true);
+      state.turnTimer = setTimeout(() => {
+        state.turnTimer = null;
+        if (state.game && state.game.darts.length >= 3) {
+          nextTurn(false, { announceNextPlayer: false });
+          speak(`${nextName} ist dran.`, "player");
+        }
+      }, 800);
+      return;
+    }
+
+    renderGame();
+  }
+
+  function restoreDartSnapshot(last, player) {
+    if (!last || !player) return;
+    if (last._prevScore !== undefined) player.score = last._prevScore;
+    if (last._prevStarted !== undefined) player.started = last._prevStarted;
+    if (last._prevAround !== undefined) player.aroundTarget = last._prevAround;
+    if (last._prevCricketMarks) player.cricketMarks = { ...last._prevCricketMarks };
+  }
+
+  function undoLastDart() {
+    clearTurnTimer();
+    const g = state.game;
+    if (!g) return;
+
+    if (g.darts.length > 0) {
+      const last = g.darts.pop();
+      const p = g.players[g.playerIndex];
+      restoreDartSnapshot(last, p);
+      g.message = `${p.name}: Letzten Wurf zurückgenommen.`;
+      renderGame();
+      return;
+    }
+
+    if (g.history.length > 0) {
+      const prevTurn = g.history.shift();
+      const prevIdx = g.players.findIndex((pl) => pl.name === prevTurn.player);
+      if (prevIdx !== -1) {
+        if (prevIdx > g.playerIndex) {
+          g.round = Math.max(1, g.round - 1);
+        }
+        g.playerIndex = prevIdx;
+        const targetPlayer = g.players[prevIdx];
+        if (Array.isArray(prevTurn._rawDarts) && prevTurn._rawDarts.length > 0) {
+          const keptDarts = prevTurn._rawDarts.slice(0, -1);
+          const removedDart = prevTurn._rawDarts[prevTurn._rawDarts.length - 1];
+          if (keptDarts.length > 0) {
+            const lastKept = keptDarts[keptDarts.length - 1];
+            targetPlayer.score = lastKept._prevScore - (lastKept.effectivePoints || 0);
+            targetPlayer.started = lastKept._prevStarted !== undefined ? lastKept._prevStarted : targetPlayer.started;
+            targetPlayer.aroundTarget = lastKept._prevAround !== undefined ? lastKept._prevAround : targetPlayer.aroundTarget;
+            if (lastKept._prevCricketMarks) targetPlayer.cricketMarks = { ...lastKept._prevCricketMarks };
+          } else {
+            restoreDartSnapshot(removedDart, targetPlayer);
+          }
+          g.darts = keptDarts;
+          g.turnStartScore = targetPlayer.score;
+          g.turnStartStarted = targetPlayer.started;
+          g.message = `${targetPlayer.name}: 3. Wurf zurückgenommen, jetzt korrigieren.`;
+          renderGame();
+          return;
+        }
+      }
+    }
+  }
+
+  function undoVisit() {
+    clearTurnTimer();
+    const g = state.game;
+    if (!g || !g.darts.length) return;
+    const p = g.players[g.playerIndex];
+    while (g.darts.length) {
+      const last = g.darts.pop();
+      restoreDartSnapshot(last, p);
+    }
+    g.message = "Runde zurückgesetzt.";
+    renderGame();
+  }
+
+  function nextTurn(forcedBust = false, opts = {}) {
+    clearTurnTimer();
+    const g = state.game;
+    if (!g) return;
+    const p = g.players[g.playerIndex];
+    const announceNextPlayer = opts.announceNextPlayer !== false;
+
+    const visitPts = g.darts.reduce((acc, d) => acc + (d.effectivePoints || 0), 0);
+    g.history.unshift({
+      round: g.round,
+      player: p.name,
+      darts: g.darts.map(formatHitLabel),
+      _rawDarts: g.darts.map((d) => ({ ...d, _prevCricketMarks: d._prevCricketMarks ? { ...d._prevCricketMarks } : undefined })),
+      total: visitPts,
+      bust: forcedBust
+    });
+
+    if (g.mode === "durst" && [22, 111, 222].includes(p.score)) {
+      g.message = `Schnapszahl ${p.score} für ${p.name}!`;
+      showToast(`Schnapszahl ${p.score} für ${p.name}!`);
+    }
+
+    if (p.pendingPenalty) {
+      p.activePenalty = p.pendingPenalty;
+      p.pendingPenalty = null;
+    } else {
+      p.activePenalty = null;
+    }
+
+    g.darts = [];
+    g.wheelUnlocked = false;
+    g.wheelSpun = false;
+    g.jokerActive = false;
+    g.jokerChosenAction = null;
+    document.getElementById("joker-choice-box").hidden = true;
+
+    if (g.playerIndex + 1 < g.players.length) {
+      g.playerIndex += 1;
+    } else {
+      g.playerIndex = 0;
+      if (g.roundLimit && g.round >= g.roundLimit) {
+        const sorted = [...g.players].sort((a, b) => b.score - a.score);
+        finishMatch(sorted[0].name, `${sorted[0].name} gewinnt nach ${g.roundLimit} Runden.`);
+        return;
+      }
+      g.round += 1;
+    }
+
+    const nextP = g.players[g.playerIndex];
+    g.turnStartScore = nextP.score;
+    g.turnStartStarted = nextP.started;
+    g.message = `${nextP.name} ist dran.`;
+    if (announceNextPlayer) {
+      speak(`${nextP.name} ist dran.`, "player");
+    }
+    renderGame();
+  }
+
+  function applyJokerAction(actionLabel) {
+    const g = state.game;
+    if (!g || g.mode !== "durst") return;
+    const nextIdx = (g.playerIndex + 1) % g.players.length;
+    const nextPlayer = g.players[nextIdx];
+
+    g.jokerChosenAction = actionLabel;
+    document.querySelectorAll(".joker-option-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.jokerAction === actionLabel);
+    });
+
+    const meaning = ACTION_MEANINGS[actionLabel] || actionLabel;
+    const statusEl = document.getElementById("wheel-status-text");
+    const meaningEl = document.getElementById("wheel-meaning-text");
+
+    if (actionLabel === "Schnapsrunde für alle") {
+      g.players.forEach((pl, idx) => {
+        if (idx !== g.playerIndex) {
+          pl.pendingPenalty = "Schnapsrunde für alle";
+        }
+      });
+      if (statusEl) {
+        statusEl.textContent = "Joker: Schnapsrunde für alle Spieler festgelegt.";
+      }
+      if (meaningEl) {
+        meaningEl.textContent = meaning;
+      }
+      g.message = "Joker: Schnapsrunde für alle.";
+      showToast("Joker: Schnapsrunde für alle!");
+    } else if (nextPlayer) {
+      nextPlayer.pendingPenalty = actionLabel;
+      if (statusEl) {
+        statusEl.textContent = `Joker für ${nextPlayer.name} festgelegt: ${actionLabel}`;
+      }
+      if (meaningEl) {
+        meaningEl.textContent = meaning;
+      }
+      g.message = `Joker: ${nextPlayer.name} bekommt „${actionLabel}“.`;
+      showToast(`${nextPlayer.name}: ${meaning}`);
+    }
+    renderGame();
+  }
+
+  function spinDurstWheel(opts = {}) {
+    const g = state.game;
+    if (!g || g.mode !== "durst") return null;
+    if (!opts.automatic && !g.wheelUnlocked) {
+      showToast("Triff zuerst ein Aktionsfeld.");
+      return null;
+    }
+    if (!opts.automatic && g.wheelSpun) {
+      showToast("Für dieses Aktionsfeld wurde das Glücksrad bereits gedreht.");
+      return null;
+    }
+    const p = g.players[g.playerIndex];
+    const options = ["Schwache Hand", "Ein Schritt Abstand"];
+    const choice = options[Math.floor(Math.random() * options.length)];
+    p.pendingPenalty = choice;
+    g.wheelSpun = true;
+
+    const wheel = document.getElementById("durst-wheel");
+    if (wheel) {
+      const prevDeg = Number(wheel.dataset.deg || 0);
+      const targetMod = choice === "Schwache Hand" ? 60 : 300;
+      const nextDeg = prevDeg + 360 + ((targetMod - (prevDeg % 360) + 360) % 360);
+      wheel.dataset.deg = String(nextDeg);
+      wheel.style.transform = `rotate(${nextDeg}deg)`;
+    }
+
+    const jokerBox = document.getElementById("joker-choice-box");
+    const statusEl = document.getElementById("wheel-status-text");
+    const meaningEl = document.getElementById("wheel-meaning-text");
+    if (jokerBox && !g.jokerActive) jokerBox.hidden = true;
+
+    const meaning = ACTION_MEANINGS[choice] || choice;
+    if (statusEl) {
+      statusEl.textContent = `Ausgelost für ${p.name} (nächste Runde): ${choice}`;
+    }
+    if (meaningEl) {
+      meaningEl.textContent = meaning;
+    }
+    showToast(`${p.name}: ${meaning}`);
+    return choice;
+  }
+
+  function finishMatch(winnerName, summaryText) {
+    clearTurnTimer();
+    const g = state.game;
+    const standings = [...g.players].sort((a, b) =>
+      g.mode === "x01" ? a.score - b.score : b.score - a.score
+    );
+
+    state.history.unshift({
+      date: new Date().toLocaleString("de-DE"),
+      mode: g.mode,
+      winner: winnerName,
+      summary: summaryText,
+      standings: standings.map((s) => `${s.name}: ${s.score}`)
+    });
+    saveState();
+
+    document.getElementById("winner-display").textContent = winnerName;
+    const list = document.getElementById("result-list");
+    list.innerHTML = "";
+    standings.forEach((s, i) => {
+      const row = document.createElement("div");
+      row.className = "score-row";
+      row.innerHTML = `<span>#${i + 1} ${s.name}</span><strong>${s.score}</strong>`;
+      list.appendChild(row);
+    });
+
+    speak(summaryText, "results");
+    state.game = null;
+    showPage("result");
+  }
+
+  function renderCricketBoard(game) {
+    const container = document.getElementById("cricket-board");
+    if (!container) return;
+    const symbols = { 0: "·", 1: "/", 2: "X", 3: "⊗" };
+
+    let html = `<table class="cricket-table"><thead><tr><th>Feld</th>`;
+    game.players.forEach((pl) => {
+      html += `<th>${pl.name}</th>`;
+    });
+    html += `</tr></thead><tbody>`;
+
+    CRICKET_TARGETS.forEach((t) => {
+      const closedAll = isCricketClosedForAll(game, t);
+      html += `<tr><td class="${closedAll ? "cricket-closed" : ""}">${t === 25 ? "BULL" : t}</td>`;
+      game.players.forEach((pl) => {
+        const m = Math.min(3, pl.cricketMarks[t] || 0);
+        html += `<td class="${m >= 3 ? "cricket-closed" : ""}">${symbols[m]}</td>`;
+      });
+      html += `</tr>`;
+    });
+
+    html += `</tbody></table>`;
+    container.innerHTML = html;
+  }
+
+  function renderGame() {
+    const g = state.game;
+    if (!g) return;
+    const p = g.players[g.playerIndex];
+
+    document.getElementById("current-player").textContent = p.name;
+    if (g.mode === "around") {
+      const targetLabel = p.aroundTarget === 21 ? "Bull" : String(p.aroundTarget);
+      document.getElementById("remaining-score").textContent = `Ziel ${targetLabel}`;
+      document.getElementById("remaining-label").textContent = "1–20 + Bull";
+    } else {
+      document.getElementById("remaining-score").textContent = String(p.score);
+      document.getElementById("remaining-label").textContent = g.mode === "x01" ? "Rest" : "Punkte";
+    }
+
+    document.getElementById("game-round").textContent = String(g.round);
+    document.getElementById("game-round-max").textContent = g.roundLimit ? ` / ${g.roundLimit}` : "";
+
+    const pen = document.getElementById("active-penalty-banner");
+    if (p.activePenalty) {
+      pen.hidden = false;
+      const meaning = ACTION_MEANINGS[p.activePenalty];
+      pen.textContent = meaning ? `Aktive Aktion diese Runde: ${meaning}` : `Aktive Aktion diese Runde: ${p.activePenalty}`;
+    } else {
+      pen.hidden = true;
+      pen.textContent = "";
+    }
+
+    const slots = document.querySelectorAll("#dart-slots .dart-slot");
+    let visitSum = 0;
+    for (let i = 0; i < 3; i++) {
+      if (g.darts[i]) {
+        visitSum += g.darts[i].effectivePoints || 0;
+        slots[i].textContent = `Dart ${i + 1}: ${formatHitLabel(g.darts[i])}`;
+      } else {
+        slots[i].textContent = `Dart ${i + 1}: –`;
+      }
+    }
+    document.getElementById("visit-total").textContent = String(visitSum);
+
+    if (g.mode === "cricket") {
+      renderCricketBoard(g);
+    }
+
+    if (g.mode === "around") {
+      const aroundEl = document.getElementById("around-status");
+      const targetLabel = p.aroundTarget === 21 ? "Bull" : String(p.aroundTarget);
+      if (aroundEl) {
+        aroundEl.textContent = `${p.name} sucht aktuell ${targetLabel} (Reihenfolge: 1 bis 20, danach Bull).`;
+      }
+    }
+
+    const checkoutEl = document.getElementById("checkout-suggestion");
+    if (g.mode === "x01" && checkoutEl) {
+      checkoutEl.textContent = getCheckoutTip(p.score, g.x01Out);
+    }
+
+    document.getElementById("game-message").textContent = g.message || "";
+
+    const sb = document.getElementById("scoreboard-list");
+    sb.innerHTML = "";
+    g.players.forEach((pl, idx) => {
+      const row = document.createElement("div");
+      row.className = "score-row";
+      const marker = idx === g.playerIndex ? " ▶ " : "";
+      const detail = g.mode === "around"
+        ? `Ziel ${pl.aroundTarget === 21 ? "Bull" : pl.aroundTarget}`
+        : `${pl.score}`;
+      row.innerHTML = `<span>${marker}${pl.name}</span><strong>${detail}</strong>`;
+      sb.appendChild(row);
+    });
+
+    const hist = document.getElementById("game-history");
+    hist.innerHTML = "";
+    g.history.slice(0, 6).forEach((h) => {
+      const item = document.createElement("div");
+      item.className = "history-item";
+      item.textContent = `R${h.round} · ${h.player}: ${h.darts.join(", ") || "–"} (${h.total})`;
+      hist.appendChild(item);
+    });
+  }
+
+  function renderProfiles() {
+    const wrap = document.getElementById("player-profiles");
+    wrap.innerHTML = "";
+    state.profiles.forEach((name, idx) => {
+      const row = document.createElement("div");
+      row.className = "profile-row";
+      const span = document.createElement("span");
+      span.textContent = name;
+      const useBtn = document.createElement("button");
+      useBtn.type = "button";
+      useBtn.textContent = state.players.includes(name) ? "Aktiv" : "Zum Spiel hinzufügen";
+      useBtn.onclick = () => {
+        if (!state.players.includes(name)) {
+          state.players.push(name);
+          saveState();
+          renderProfiles();
+          showToast(`${name} hinzugefügt.`);
+        }
+      };
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.textContent = "Löschen";
+      delBtn.onclick = () => {
+        state.profiles.splice(idx, 1);
+        saveState();
+        renderProfiles();
+      };
+      row.appendChild(span);
+      row.appendChild(useBtn);
+      row.appendChild(delBtn);
+      wrap.appendChild(row);
+    });
+  }
+
+  function renderStats() {
+    const statsBox = document.getElementById("statistics-content");
+    const histBox = document.getElementById("game-history-list");
+    statsBox.innerHTML = `<p>Gespielte Partien: <strong>${state.history.length}</strong></p>`;
+    histBox.innerHTML = "";
+    if (!state.history.length) {
+      histBox.innerHTML = `<p class="muted">Noch keine abgeschlossenen Spiele gespeichert.</p>`;
+      return;
+    }
+    state.history.slice(0, 15).forEach((entry) => {
+      const div = document.createElement("div");
+      div.className = "history-item";
+      div.textContent = `${entry.date} · ${entry.mode.toUpperCase()} · Sieger: ${entry.winner}`;
+      histBox.appendChild(div);
+    });
+  }
+
+  function renderTournaments() {
+    const box = document.getElementById("tournament-content");
+    box.innerHTML = "";
+    if (!state.tournaments.length) {
+      box.innerHTML = `<p class="muted">Noch keine Turniere angelegt.</p>`;
+      return;
+    }
+    state.tournaments.forEach((t) => {
+      const div = document.createElement("div");
+      div.className = "history-item";
+      div.textContent = `${t.name} (${t.format === "ko" ? "K.-o.-System" : "Jeder gegen jeden"})`;
+      box.appendChild(div);
+    });
+  }
+
+  function syncSettingsUI() {
+    document.getElementById("voice-player").checked = state.settings.voicePlayer;
+    document.getElementById("voice-score").checked = state.settings.voiceScore;
+    document.getElementById("voice-results").checked = state.settings.voiceResults;
+    document.getElementById("voice-speed").value = String(state.settings.voiceSpeed);
+    document.getElementById("confirm-end").checked = state.settings.confirmEnd;
+    document.getElementById("keep-screen-on").checked = state.settings.keepScreenOn;
+  }
+
+  function bindEvents() {
+    document.querySelectorAll("[data-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => openSetup(btn.dataset.mode));
+    });
+
+    document.querySelectorAll("[data-page-target]").forEach((btn) => {
+      btn.addEventListener("click", () => showPage(btn.dataset.pageTarget));
+    });
+
+    document.querySelectorAll(".mult-btn").forEach((btn) => {
+      btn.addEventListener("click", () => setMultiplier(Number(btn.dataset.mult)));
+    });
+
+    document.getElementById("view-svg-board-btn").addEventListener("click", () => {
+      state.boardView = "svg";
+      updateBoardView();
+    });
+
+    document.getElementById("view-grid-board-btn").addEventListener("click", () => {
+      state.boardView = "grid";
+      updateBoardView();
+    });
+
+    document.getElementById("quick-add-player").addEventListener("click", addSetupPlayer);
+    document.getElementById("start-game").addEventListener("click", startGame);
+    document.getElementById("undo-dart").addEventListener("click", undoLastDart);
+    document.getElementById("undo-visit").addEventListener("click", undoVisit);
+    document.getElementById("miss-dart").addEventListener("click", () =>
+      registerHit({ type: "miss", base: 0, mult: 1, points: 0 })
+    );
+    document.getElementById("finish-visit").addEventListener("click", () => nextTurn(false));
+    document.getElementById("spin-wheel-btn").addEventListener("click", () => spinDurstWheel({ automatic: false }));
+    document.querySelectorAll(".joker-option-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyJokerAction(btn.dataset.jokerAction));
+    });
+
+    document.getElementById("leave-game").addEventListener("click", () => {
+      clearTurnTimer();
+      state.game = null;
+      showPage("home");
+    });
+
+    document.getElementById("finish-game").addEventListener("click", () => {
+      if (!state.game) return;
+      if (state.settings.confirmEnd && !window.confirm("Aktuelles Spiel wirklich beenden?")) return;
+      const sorted = [...state.game.players].sort((a, b) =>
+        state.game.mode === "x01" ? a.score - b.score : b.score - a.score
+      );
+      finishMatch(sorted[0].name, `Spiel vorzeitig beendet – ${sorted[0].name} vorn.`);
+    });
+
+    document.getElementById("play-again").addEventListener("click", () => openSetup(state.mode));
+
+    document.getElementById("voice-speed-toggle-btn").addEventListener("click", () => {
+      const current = Number(state.settings.voiceSpeed) || 1;
+      state.settings.voiceSpeed = current > 1 ? 1 : 1.2;
+      saveState();
+      updateVoiceSpeedButtonLabel();
+      const speedEl = document.getElementById("voice-speed");
+      if (speedEl) speedEl.value = String(state.settings.voiceSpeed);
+      speak(
+        state.settings.voiceSpeed > 1 ? "Stimme etwas schneller." : "Stimme normal.",
+        "score"
+      );
+    });
+
+    document.getElementById("create-player").addEventListener("click", () => {
+      const input = document.getElementById("profile-name");
+      const name = (input.value || "").trim();
+      if (!name) return;
+      if (!state.profiles.includes(name)) state.profiles.push(name);
+      if (!state.players.includes(name)) state.players.push(name);
+      input.value = "";
+      saveState();
+      renderProfiles();
+      showToast(`${name} angelegt.`);
+    });
+
+    document.getElementById("create-tournament").addEventListener("click", () => {
+      const nameInput = document.getElementById("tournament-name");
+      const name = (nameInput.value || "").trim();
+      const format = document.getElementById("tournament-format").value;
+      if (!name) return;
+      state.tournaments.push({ name, format });
+      nameInput.value = "";
+      saveState();
+      renderTournaments();
+      showToast("Turnier erstellt.");
+    });
+
+    ["voice-player", "voice-score", "voice-results", "voice-speed", "confirm-end", "keep-screen-on"].forEach((id) => {
+      document.getElementById(id).addEventListener("change", (e) => {
+        const el = e.target;
+        if (id === "voice-player") state.settings.voicePlayer = el.checked;
+        if (id === "voice-score") state.settings.voiceScore = el.checked;
+        if (id === "voice-results") state.settings.voiceResults = el.checked;
+        if (id === "voice-speed") {
+          state.settings.voiceSpeed = Number(el.value);
+          updateVoiceSpeedButtonLabel();
+        }
+        if (id === "confirm-end") state.settings.confirmEnd = el.checked;
+        if (id === "keep-screen-on") state.settings.keepScreenOn = el.checked;
+        saveState();
+      });
+    });
+
+    document.getElementById("voice-test").addEventListener("click", () => {
+      speak("Sachsen-Anhalt Dart, Sprachausgabe bereit.", "score");
+    });
+
+    document.getElementById("export-data").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({
+        profiles: state.profiles,
+        players: state.players,
+        tournaments: state.tournaments,
+        history: state.history,
+        settings: state.settings
+      }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sachsen-anhalt-dart-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("import-file").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || "{}"));
+          if (Array.isArray(data.profiles)) state.profiles = data.profiles;
+          if (Array.isArray(data.players)) state.players = data.players;
+          if (Array.isArray(data.tournaments)) state.tournaments = data.tournaments;
+          if (Array.isArray(data.history)) state.history = data.history;
+          if (data.settings) state.settings = { ...state.settings, ...data.settings };
+          saveState();
+          showToast("Sicherung importiert.");
+        } catch (_) {
+          showToast("Ungültige Sicherungsdatei.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      state.deferredPrompt = e;
+      const btn = document.getElementById("install-button");
+      if (btn) btn.hidden = false;
+    });
+
+    document.getElementById("install-button").addEventListener("click", async () => {
+      if (!state.deferredPrompt) return;
+      state.deferredPrompt.prompt();
+      await state.deferredPrompt.userChoice;
+      state.deferredPrompt = null;
+      document.getElementById("install-button").hidden = true;
+    });
+  }
+
+  function registerSW() {
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  }
+
+  loadState();
+  bindEvents();
+  registerSW();
+})();
