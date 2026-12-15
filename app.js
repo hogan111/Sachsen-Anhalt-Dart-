@@ -1,7 +1,7 @@
 "use strict";
 
 (() => {
-  const STORAGE_KEY = "sachsen_anhalt_dart_state_v47";
+  const STORAGE_KEY = "sachsen_anhalt_dart_state_v52";
   const APP_VERSION = "V52";
 
   const CHECKOUTS = {
